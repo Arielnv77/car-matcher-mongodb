@@ -1,0 +1,955 @@
+:root {
+  /* Paleta de color ajustada para el tema Oscuro/Lujo */
+  --primary-color: #0d0d0d00;   /* Fondo de tarjetas y navbar (casi negro) */
+  --primary-dark: #1c1b1b;    /* Fondo principal del body (negro puro) */
+  --accent-color: #ffffff;    /* Texto principal y títulos (Blanco puro) */
+  --accent-light: #2c2c2c;    /* Para fondos de secciones secundarias (gris muy oscuro) */
+  --bg-light: #1a1a1a;        /* Fondo de la sección de resultados/body de contraste */
+  --text-dark: #e0e0e0;       /* Texto general claro */
+  --text-muted: #f8f8f8;      /* Texto suave (Gris) - Tu valor casi blanco */
+  --border-color: #333333;    /* Bordes sutiles y separadores */
+  --success-color: #10b981;
+  
+  /* Sombras optimizadas para fondos oscuros */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.8);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.9);
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --accent-red: #e3183a; /* Color de acción (solo para "Vender Coche" y botones clave) */
+  --accent-hover: #cccccc; /* Color de hover sutil (Gris claro/Blanco roto) */
+
+  /* ... tus variables existentes ... */
+  --accent-light: #2c2c2c;    /* Para fondos de secciones secundarias (gris muy oscuro) */
+  --bg-light: #1a1a1a;        /* Fondo de la sección de resultados/body de contraste */
+  
+  /* NUEVAS VARIABLES PARA PROFUNDIDAD Y ACCIÓN */
+  --accent-light-2: #1e1e1e;    /* Fondo de secciones de especificaciones (más claro que el body) */
+  --accent-light-3: #2c2c2c;    /* Fondo de la caja de CTA (igual que accent-light) */
+  --accent-red-hover: #e02f50;
+  --warning-color: #ffc107
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--primary-dark) !important;
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif; /* Usamos 'Inter' como en el diseño */
+}
+
+/* ----------------------------------- */
+/* GENERAL / NAVBAR */
+/* ----------------------------------- */
+
+/* Consistencia de altura y legibilidad en formularios (CORREGIDO) */
+.form-control,
+.form-select,
+.form-select-lg {
+    min-height: 52px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--primary-color); /* Fondo de input oscuro */
+    color: var(--text-dark); /* Texto CLARO dentro del input (Legibilidad OK) */
+}
+.form-select option {
+    background: var(--primary-color);
+    color: var(--text-dark);
+}
+.form-label { 
+    color: var(--text-dark); /* Etiquetas claras */
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+/* Navbar ahora superpuesta y oscura */
+.navbar {
+  background: var(--primary-color) !important;
+  box-shadow: none; 
+  padding: 1rem 0;
+  border-bottom: none;
+  position: fixed; /* Usar 'fixed' para que funcione correctamente */
+  width: 100%;
+  z-index: 100;
+}
+
+.navbar-brand {
+  font-size: 1.8rem !important;
+  font-weight: 700;
+  color: var(--accent-color) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-dark) !important;
+  position: relative;
+  margin: 0 1.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-hover) !important;
+}
+
+.nav-link::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: -8px; /* Ajuste para el subrayado */
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-hover); 
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+    opacity: 1;
+}
+
+.navbar-utils {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-phone {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.navbar-phone-icon {
+  color: var(--text-muted);
+}
+
+/* Botón de Contacto (Vender Coche) - Mantener rojo */
+.btn-contact {
+  background-color: var(--accent-red);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: var(--transition);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none; /* Asegurar que no tiene subrayado */
+}
+
+.btn-contact:hover {
+  background-color: #d63d52;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(233, 69, 96, 0.4);
+}
+
+/* ----------------------------------- */
+/* HERO LANDING SECTION - FULL WIDTH IMAGE */
+/* ----------------------------------- */
+
+.hero-landing {
+  /* ✅ RUTA CORREGIDA: Usando '../img/...' para acceder desde static/css/ a static/img/ */
+  background: linear-gradient(rgba(46, 44, 44, 0.7), var(--primary-dark) 100%), 
+              url('../img/dark-car-background.jpg') center center / cover no-repeat;
+  min-height: 90vh; 
+  padding: 12rem 2rem 0; /* Valor base para pantallas grandes */
+  border-bottom: none;
+  display: flex;
+  align-items: center; /* MODIFICADO: Centra el contenido de forma horizontal */
+  flex-direction: column;
+  position: relative;
+}
+
+/* AÑADIDO: Media Query para el Responsive (SOLUCIÓN AL SOLAPAMIENTO DEL MENÚ) */
+@media (max-width: 991.98px) {
+    .hero-landing {
+        /* Aumenta el padding superior en móvil para alejar el título del borde superior */
+        padding-top: 16rem; 
+    }
+}
+
+.hero-landing-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex; 
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center; /* MODIFICADO: Centra los elementos (título, subtítulo, botón) */
+  text-align: center; /* Añadido para mejor compatibilidad con el centrado */
+  z-index: 20; 
+}
+
+/* Ocultar la antigua imagen lateral */
+.hero-landing-right, .hero-landing-image, .hero-image-main {
+    display: none;
+}
+
+.hero-landing-title {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--accent-color);
+  line-height: 1.1;
+  margin: 0 auto; /* MODIFICADO: Centra el bloque del título */
+  text-align: center; /* AÑADIDO: Centra el texto dentro del título */
+  max-width: 600px;
+}
+
+.hero-landing-subtitle {
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 auto; /* MODIFICADO: Centra el bloque del subtítulo */
+  text-align: center; /* AÑADIDO: Centra el texto dentro del subtítulo */
+  max-width: 500px;
+  font-weight: 400;
+}
+
+.hero-landing-cta {
+  margin: 2rem auto 0; /* MODIFICADO: Centra el contenedor del botón */
+}
+
+/* Botón principal del Hero (Empezar Búsqueda) - Ahora BLANCO */
+.hero-landing-btn {
+  background-color: var(--accent-color); 
+  color: var(--primary-dark); 
+  border: none;
+  padding: 1rem 3rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none; /* Asegurar que no tiene subrayado */
+}
+
+.hero-landing-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(255, 255, 255, 0.1);
+}
+
+
+/* ----------------------------------- */
+/* SEARCH SECTION - FLOTANTE */
+/* ----------------------------------- */
+.search-section {
+  margin-top: -100px; /* Elevar la tarjeta de búsqueda para superponerla al hero */
+  position: relative;
+  z-index: 10;
+  padding: 0 1rem 4rem 1rem;
+}
+
+.search-card {
+  background: var(--primary-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+  padding: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.search-advanced-card {
+    background: var(--primary-color);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-xl) !important;
+}
+
+.search-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--accent-color);
+}
+
+.form-select:focus,
+.form-select-lg:focus,
+.form-control:focus {
+  border-color: var(--text-muted); /* Borde sutil al enfocar */
+  box-shadow: none; 
+  outline: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-red);
+  border-color: var(--accent-red);
+  border-radius: 10px;
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  transition: var(--transition);
+  color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #d63d52;
+  border-color: #d63d52;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(233, 69, 96, 0.4);
+}
+
+/* ----------------------------------- */
+/* STATS SECTION (debajo del buscador) */
+/* ----------------------------------- */
+.stats-section {
+    padding-bottom: 3rem;
+}
+
+.stat-card {
+    transition: var(--transition);
+    border: none;
+    background-color: var(--primary-color);
+    border-radius: 12px;
+    padding: 2rem 1.5rem !important; 
+    
+    height: 100%;
+}
+.stat-card h4 {
+    color: var(--accent-color);
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+.stat-card p {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* ----------------------------------- */
+/* RESULTS & CARDS */
+/* ----------------------------------- */
+.results-section {
+    padding-top: 5rem; 
+    padding-bottom: 5rem;
+    background-color: var(--bg-light); 
+}
+
+/* Nuevo estilo para el título de la sección de resultados */
+.results-title {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.results-count {
+  color: var(--accent-color);
+}
+
+.car-card {
+  background: var(--primary-color); 
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden; /* Importante para la imagen */
+  transition: var(--transition);
+}
+
+/* Efecto hover y sombra */
+.car-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Contenedor de la imagen para clipping */
+.car-image-wrapper {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+/* Imagen con zoom al hacer hover (nuevo) */
+.car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.3s;
+}
+.car-card:hover .car-image {
+  transform: scale(1.03);
+}
+
+
+.car-badge-overlay {
+  background-color: rgba(255, 255, 255, 0.1) !important; 
+  backdrop-filter: blur(5px);
+  color: var(--text-dark);
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  z-index: 10;
+}
+
+/* SPECS GRID */
+.specs-grid {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0;
+  margin: 0.75rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.spec-icon {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.spec-label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+.spec-value {
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+/* Estilo para el precio (nuevo) */
+.price-value {
+    color: var(--accent-color);
+    font-weight: 800;
+    font-size: 2rem;
+    margin-top: auto !important; /* Asegura que el precio empuje el resto hacia arriba */
+}
+
+/* CARD ACTIONS */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+/* Botón principal de la tarjeta (nuevo) */
+.btn-view { 
+    background-color: var(--accent-red); 
+    color: white; 
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.btn-view:hover {
+    background-color: #d63d52;
+}
+
+
+.btn-icon {
+  border: 1px solid var(--border-color);
+  background: var(--primary-dark);
+  color: var(--text-muted);
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+}
+
+.btn-icon.favorited {
+  background-color: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--accent-color);
+}
+
+/* ----------------------------------- */
+/* ✅ FEATURES SECTION / VENTAJAS (Solución al texto oscuro y animación) */
+/* ----------------------------------- */
+
+/* 1. Aseguramos que los títulos de las tarjetas sean blancos, anulando 'text-dark' de Bootstrap */
+.features-section .feature-card h4, 
+.features-section .feature-card .text-dark {
+    color: var(--accent-color) !important; /* Blanco puro: #ffffff */
+    font-weight: 700;
+}
+
+/* 2. Aseguramos que los párrafos (incluyendo text-muted de Bootstrap) sean un gris claro */
+.features-section p, 
+.features-section .text-muted,
+.features-section .text-secondary {
+    color: var(--text-dark) !important; /* Gris claro: #e0e0e0 */
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+
+/* Estilo de la tarjeta (Base) */
+.feature-card {
+    background-color: var(--primary-color); 
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition); /* Asegura la transición para la animación */
+}
+
+/* Nuevo Estilo de la tarjeta (Animación Hover) */
+.feature-card:hover {
+    transform: translateY(-5px); /* Se levanta 5px */
+    box-shadow: var(--shadow-lg); /* Aumenta la sombra */
+    border-color: var(--accent-light); /* Borde sutilmente más claro al hacer hover */
+}
+
+.feature-card .feature-icon {
+    font-size: 1.5rem;
+    color: var(--accent-color); /* Iconos blancos */
+}
+
+
+/* ----------------------------------- */
+/* FOOTER */
+/* ----------------------------------- */
+.footer {
+  background-color: var(--accent-light);
+  color: var(--text-dark);
+  padding: 3rem 0;
+}
+
+/* AÑADIDO: Fuerza el color claro para el párrafo descriptivo bajo el logo */
+.footer-section p.text-muted.small {
+    color: var(--text-dark) !important; 
+}
+
+/* AJUSTADO: Fuerza el color claro para los iconos sociales */
+.social-links a {
+    color: var(--text-dark) !important; /* Usa el gris claro general para los iconos */
+    font-size: 1.25rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--accent-color) !important;
+}
+
+.footer-section a {
+    /* Esto cubre los enlaces de las listas (Comprar, Servicios, Legal) */
+    color: var(--text-dark);
+    text-decoration: none;
+}
+.footer-section a:hover {
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.footer-bottom p {
+    /* Esto cubre el texto de copyright inferior */
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+/* ----------------------------------- */
+/* REGLAS COMPLEMENTARIAS */
+/* ----------------------------------- */
+
+.text-danger {
+  color: var(--accent-red) !important;
+}
+
+.bg-danger {
+  background-color: var(--accent-red) !important;
+}
+
+.no-results-box {
+  background: var(--primary-color); 
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 3rem;
+}
+.no-results-box h3, .no-results-box p {
+    color: var(--text-dark);
+}
+
+/* ----------------------------------- */
+/* 🛑 AJUSTES DE NAVBAR/MÓVIL (Sin Offcanvas) */
+/* ----------------------------------- */
+
+/* Estilo del botón de hamburguesa en la navbar (el icono) */
+.navbar .btn-outline-light, .navbar-toggler {
+    border: 1px solid var(--border-color) !important;
+    color: var(--accent-color) !important;
+    padding: 0.5rem 0.75rem;
+}
+.navbar .btn-outline-light:hover, .navbar-toggler:hover {
+    background-color: var(--accent-light);
+    color: var(--accent-color) !important;
+}
+.navbar-toggler-icon {
+    /* Estilo del icono de hamburguesa por defecto de Bootstrap */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgb(224, 224, 224)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+
+/* ----------------------------------- */
+/* ANIMACIÓN DE APARECIMIENTO (ON SCROLL) */
+/* ----------------------------------- */
+
+/* 1. Definición de la animación */
+@keyframes fadeInUp {
+  from {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0); /* Mover hacia abajo 40px */
+  }
+  to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0); /* Posición final */
+  }
+}
+
+/* 2. Estado inicial (la clase que se aplica por defecto al footer) */
+.footer-hidden {
+  opacity: 0;
+  transition: none; /* Desactivar transiciones iniciales */
+}
+
+/* 3. Estado final (la clase que se añade por JavaScript) */
+.footer-visible {
+  animation-name: fadeInUp;
+  animation-duration: 1s; /* Duración de 1 segundo */
+  animation-fill-mode: both; /* Mantiene el estado final */
+  animation-timing-function: ease-out; /* Suavidad al terminar */
+}
+
+
+/* ----------------------------------- */
+/* CONTACT PAGE SPECIFIC STYLES */
+/* ----------------------------------- */
+
+/* Estilo del contenedor principal del formulario */
+.contact-card {
+  background: var(--primary-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--border-color);
+}
+
+/* Colores de los elementos de información en la columna izquierda */
+.contact-item .text-accent {
+  color: var(--accent-color) !important; /* Título del item, blanco */
+}
+.contact-item .text-dark {
+  color: var(--text-dark) !important; /* Subtítulo del item, gris claro */
+}
+.contact-item .feature-icon {
+  color: var(--accent-red) !important; /* Iconos en rojo de acción */
+  font-size: 1.8rem;
+}
+
+/* Estilo de los iconos sociales en la columna de contacto */
+.social-links-contact a {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  transition: var(--transition);
+}
+.social-links-contact a:hover {
+  color: var(--accent-red);
+}
+
+/* ----------------------------------- */
+/* ANIMACIÓN DE ENTRADA GENERAL (Para Contacto) */
+/* ----------------------------------- */
+
+/* Keyframes de la animación (similar al footer, pero para un solo uso) */
+@keyframes fadeInOnLoad {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+/* Clase que aplica la animación al contenedor */
+.fade-in-on-load {
+  opacity: 0; /* Asegura que comienza oculto */
+  animation-name: fadeInOnLoad;
+  animation-duration: 0.8s; /* Rápido y elegante */
+  animation-delay: 0.2s; /* Un ligero retraso después de la carga */
+  animation-fill-mode: forwards; /* Mantiene el estado final (opacity: 1) */
+  animation-timing-function: ease-out;
+}
+
+/* --------------------------------------------------- */
+/* 🔥 ARREGLO GLOBAL: SOBREESCRITURA DE CLASES DE BOOTSTRAP PARA TEMA OSCURO */
+/* ¡Usa !important para garantizar que gane tu color claro! */
+/* --------------------------------------------------- */
+
+/* 1. Arreglo para la clase .text-dark (que Bootstrap define como negro) */
+.text-dark {
+  /* Tu color claro general */
+  color: var(--text-dark) !important; 
+}
+
+/* 2. Arreglo para la clase .text-muted (que Bootstrap define como gris oscuro) */
+.text-muted {
+  /* Tu color de gris suave (para textos secundarios) */
+  color: var(--text-muted) !important; 
+}
+
+/* 3. Arreglo para la clase .text-secondary (otro gris oscuro de Bootstrap) */
+.text-secondary {
+  /* Tu color de gris suave */
+  color: var(--text-muted) !important; 
+}
+
+/* 4. Arreglo definitivo para Inputs y Selects */
+/* Esto asegura que el texto escrito SIEMPRE es claro */
+.form-control,
+.form-select,
+.form-select-lg {
+  /* El color del texto escrito dentro del campo */
+  color: var(--text-dark) !important; 
+}
+
+/* 5. Arreglo definitivo para Placeholders (texto de ayuda) */
+.form-control::placeholder {
+  /* El color del texto de ayuda ('Tu nombre', etc.) */
+  color: var(--text-muted) !important; 
+  opacity: 1; /* Necesario para que no se desvanezca */
+}
+
+/* WebKit y IE Placeholders (para máxima compatibilidad) */
+.form-control::-webkit-input-placeholder {
+  color: var(--text-muted) !important;
+}
+.form-control:-ms-input-placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* 6. Arreglo para la etiqueta de formulario */
+.form-label {
+  /* Asegura que la etiqueta del formulario también sea clara */
+  color: var(--text-dark) !important;
+}
+
+
+/* ----------------------------------- */
+/* CAR DETAIL PAGE STYLES */
+/* ----------------------------------- */
+
+.detail-car-title {
+  color: var(--accent-color);
+  font-size: clamp(2rem, 5vw, 3rem);
+  padding-top: 1rem;
+}
+
+/* Fondos para contraste dentro de la página oscura */
+.bg-accent-light-2 {
+  background-color: var(--accent-light-2) !important;
+}
+.bg-accent-light-3 {
+  background-color: var(--accent-light-3) !important;
+}
+.text-accent-red {
+  color: var(--accent-red) !important;
+}
+.text-accent-red:hover {
+  color: var(--accent-red-hover) !important;
+}
+.divider {
+  border-top: 1px solid var(--border-color);
+  opacity: 1;
+  margin: 1rem 0;
+}
+
+/* Galería / Imagen Principal */
+.car-gallery-box {
+  position: relative;
+  box-shadow: var(--shadow-xl);
+  border-radius: 16px;
+  overflow: hidden; 
+}
+.car-main-image {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+}
+.badge-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: var(--accent-red);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  z-index: 10;
+}
+
+/* Key Specs Horizontal */
+.key-specs-horizontal {
+  border: 1px solid var(--border-color);
+  /* Asegurar que el texto dentro es claro */
+  color: var(--text-dark) !important;
+}
+.spec-icon-lg {
+  font-size: 1.8rem;
+  color: var(--accent-red);
+  margin-bottom: 0.25rem;
+}
+.price-value-main {
+  color: var(--accent-red);
+  font-size: 2.5rem;
+}
+
+/* Botones de Acción */
+.detail-cta-main {
+  background-color: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  font-weight: 700;
+}
+.detail-cta-main:hover {
+  background-color: var(--accent-red-hover) !important;
+  border-color: var(--accent-red-hover) !important;
+}
+.btn-outline-light-red {
+  color: var(--accent-red) !important;
+  border-color: var(--accent-red) !important;
+  background: transparent !important;
+}
+.btn-outline-light-red:hover {
+  background-color: var(--accent-red) !important;
+  color: white !important;
+}
+.btn-whatsapp {
+  background-color: #25D366; /* Color de WhatsApp */
+  color: white;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn-whatsapp:hover {
+  background-color: #128C7E;
+  color: white;
+}
+
+/* ----------------------------------- */
+/* STICKY CTA BLOCK (Escritorio) */
+/* ----------------------------------- */
+
+/* Permite que el JS controle la posición */
+.sticky-cta-block {
+  position: relative; 
+  top: 0;
+  transition: transform 0.3s ease-out; /* Transición para el empuje del footer */
+  z-index: 50;
+}
+
+/* Clase añadida por JavaScript al hacer scroll */
+.sticky-cta-block.is-sticky {
+  position: fixed;
+  top: 80px; /* Altura de la Navbar (Ajusta si tu navbar es más alta) */
+}
+
+/* ----------------------------------- */
+/* STICKY BOTTOM BAR (Móvil) */
+/* ----------------------------------- */
+.sticky-bottom-cta {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--primary-color);
+  border-top: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+  z-index: 90;
+}
+.price-value-mobile {
+  color: var(--accent-color);
+}
+.detail-cta-main-mobile {
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+}
+
+/* ----------------------------------- */
+/* ESTILO DE FONDO PARA PÁGINAS INTERNAS (Textura de Imagen) - SOLUCIÓN LEGIBILIDAD */
+/* ----------------------------------- */
+
+/* 1. Configuración del <body> (Contenedor) */
+.page-texture-bg {
+  /* Es esencial para que el ::before se posicione correctamente */
+  position: relative; 
+  
+  /* Asegura que el color de fondo principal se mantiene visible */
+  background-color: var(--primary-dark) !important; 
+  
+  /* ¡IMPORTANTE! Eliminar la imagen y opacidad de aquí */
+  background-image: none !important; 
+  opacity: 1 !important;
+}
+
+/* 2. Capa de Fondo (Pseudo-elemento ::before) */
+.page-texture-bg::before {
+  content: '';
+  /* Posiciona la capa sobre toda la ventana */
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* 💥 SOLUCIÓN DE LEGIBILIDAD: Empuja esta capa detrás de todo el contenido */
+  z-index: -1; 
+  
+  /* Aplicar la imagen y sus propiedades */
+  background-image: url('../img/background_2.jpg'); 
+  background-repeat: repeat; 
+  background-size: cover; 
+  background-attachment: fixed;
+  
+  /* Aplica la transparencia solo a esta capa, no al texto */
+  opacity: 0.12; 
+}

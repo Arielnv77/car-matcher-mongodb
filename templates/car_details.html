@@ -1,0 +1,207 @@
+{% extends "layout.html" %}
+{% block title %}{{ coche.manufacturer }} {{ coche.model }} - CarMatcher{% endblock %}
+
+{% block content %}
+
+<div class="container container-xl pt-5 pb-5 mt-5">
+
+    <div class="row">
+        <div class="col-12 mb-4 pt-5">
+            <h1 class="fw-bold detail-car-title">{{ coche.manufacturer }} {{ coche.model }}</h1>
+            <p class="text-muted small">ID: #{{ coche._id }} | Publicado: {{ coche.posting_date | default("N/A") }}</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        
+        <div class="col-lg-8">
+            
+            <div class="car-gallery-box mb-5">
+                <img src="{{ coche.image_url }}" 
+                     class="img-fluid rounded car-main-image" alt="Imagen de {{ coche.manufacturer }} {{ coche.model }}">
+                
+                {% if coche.condition and coche.condition != 'unknown' %}
+                    <div class="badge-overlay">{{ coche.condition | upper }}</div>
+                {% endif %}
+            </div>
+
+            <div class="key-specs-horizontal row row-cols-2 row-cols-md-4 g-3 mb-5 p-3 rounded bg-accent-light-2">
+                
+                <div class="col text-center">
+                    <i class="fas fa-tachometer-alt spec-icon-lg me-2"></i>
+                    <h5 class="mb-0 fw-bold text-accent">{{ "{:,.0f}".format(coche.odometer | float) | replace(",", ".") }}</h5>
+                    <p class="small text-muted">KM</p>
+                </div>
+                <div class="col text-center">
+                    <i class="fas fa-calendar-alt spec-icon-lg me-2"></i>
+                    <h5 class="mb-0 fw-bold text-accent">{{ coche.year }}</h5>
+                    <p class="small text-muted">Año</p>
+                </div>
+                <div class="col text-center">
+                    <i class="fas fa-gas-pump spec-icon-lg me-2"></i>
+                    <h5 class="mb-0 fw-bold text-accent">{{ coche.fuel | default('N/A') | title }}</h5>
+                    <p class="small text-muted">Combustible</p>
+                </div>
+                <div class="col text-center">
+                    <i class="fas fa-cogs spec-icon-lg me-2"></i>
+                    <h5 class="mb-0 fw-bold text-accent">{{ coche.transmission | default('N/A') | title }}</h5>
+                    <p class="small text-muted">Transmisión</p>
+                </div>
+            </div>
+
+            <div class="content-box mb-5 card bg-accent-light-2 rounded-4 p-4">
+                <h3 class="fw-bold mb-3 text-accent-red"><i class="fas fa-align-left me-2"></i> Descripción del Vendedor</h3>
+                <p class="text-dark fs-5">
+                    {{ coche.description | default('El vendedor no ha proporcionado una descripción detallada para este vehículo.', true) }}
+                </p>
+            </div>
+            <div class="content-box mb-5">
+                <h2 class="fw-bold text-accent mb-4">Resumen del Vehículo por CarMatcher</h2>
+
+                <p class="text-dark">
+                    Este vehiculo es un  <strong>{{ coche.manufacturer }} {{ coche.model }}</strong> del año <strong>{{ coche.year }}</strong> se encuentra en condición <strong>{{ coche.condition | default('desconocida') }}</strong>, disponible en la provincia de {{ coche.provincia | default('N/A') }}.
+                </p>
+            </div>
+
+            <div class="content-box mb-5">
+                <h2 class="fw-bold text-accent mb-4">Detalles Clave</h2>
+                <div class="row row-cols-2 row-cols-md-3 g-3">
+                    
+                    {% set key_details = [
+                        ('Tipo de carrocería', coche.type),
+                        ('Condición del vehículo', coche.condition),
+                        ('Título', coche.title_status),
+                        ('Tipo de Venta', coche.tipo_venta),
+                        ('Cilindros', coche.cylinders),
+                        ('Tracción', coche.drive)
+                    ] %}
+                    
+                    {% for name, value in key_details %}
+                        {% if value and value != 'unknown' %}
+                            <div class="col d-flex align-items-center">
+                                <i class="fas fa-check-circle text-accent-red me-2"></i>
+                                <span class="small text-dark fw-bold">{{ name }}:</span>
+                                <span class="small text-dark ms-1">{{ value | title }}</span>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    
+                   
+
+                </div>
+            </div>
+            
+            <div class="content-box mb-5 p-4 rounded bg-accent-light-2">
+                <h3 class="fw-bold mb-3 text-accent-red"><i class="fas fa-shield-alt me-2"></i> Transparencia y Garantía</h3>
+                <p class="text-dark small mb-2">✅ **Garantía Oficial** de 12 meses incluida en el precio.</p>
+                <p class="text-dark small mb-0">✅ **Certificación CarMatcher** e historial de mantenimiento verificado.</p>
+            </div>
+
+        </div> 
+        
+        <div class="col-lg-4">
+            <div class="sticky-cta-block">
+                
+                <div class="p-4 rounded mb-4 car-cta-box">
+                    <p class="small text-muted mb-1">Precio de Venta</p>
+                    <h2 class="fw-bolder price-value-main text-accent-red">
+                        €{{ "{:,.0f}".format(coche.price | float) | replace(",", ".") }}
+                    </h2>
+                    
+                    <hr class="divider">
+
+                    <h5 class="fw-bold mb-3 text-accent">Calcula tu Cuota</h5>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text form-control-dark">€</span>
+                        <input type="number" class="form-control form-control-dark" placeholder="Entrada Mínima">
+                    </div>
+                    <button class="btn btn-finance w-100 mb-3">Simular Financiación</button>
+                    
+                    <button class="btn btn-warning-strong w-100 fw-bold">
+                        <i class="fas fa-lock me-2"></i> Reserva Online por €500
+                    </button>
+                </div>
+
+                <div class="p-4 rounded mb-4 bg-accent-light-3">
+                    <h5 class="fw-bold mb-3 text-accent">Contacto Directo</h5>
+
+                    <a href="{{ url_for('contact') }}?car_id={{ coche._id }}" class="btn btn-primary btn-lg w-100 mb-3 detail-cta-main">
+                        <i class="fas fa-calendar-check me-2"></i> Solicitar Cita / Prueba
+                    </a>
+
+                    <a href="https://wa.me/XXXXXXXXX?text=Me%20interesa%20el%20coche%20{{ coche.manufacturer | urlencode }}%20{{ coche.model | urlencode }}%20ID%20{{ coche._id }}" 
+                       target="_blank" class="btn btn-whatsapp w-100">
+                        <i class="fab fa-whatsapp me-2"></i> Chatear con un Asesor
+                    </a>
+                </div>
+
+                <div class="p-3 rounded bg-accent-light-2 text-center">
+                    <p class="small text-dark mb-1 fw-bold">¿Tienes un coche para entregar?</p>
+                    <a href="{{ url_for('add_car_page') }}" class="btn btn-link text-accent-red small">Tasa tu vehículo aquí</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="sticky-bottom-cta d-lg-none">
+    <div class="d-flex justify-content-between align-items-center w-100 px-3 py-2">
+        <div class="price-mobile">
+            <p class="mb-0 small text-muted">Precio:</p>
+            <h4 class="fw-bolder mb-0 price-value-mobile">€{{ "{:,.0f}".format(coche.price | float) | replace(",", ".") }}</h4>
+        </div>
+        <a href="{{ url_for('contact') }}?car_id={{ coche._id }}" class="btn btn-primary btn-lg detail-cta-main-mobile">
+            <i class="fas fa-calendar-check me-2"></i> Contactar
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Script para la funcionalidad del Bloque CTA Sticky (Escritorio) - Sin cambios
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctaBlock = document.querySelector('.sticky-cta-block');
+        const footer = document.querySelector('footer');
+        const navbarHeight = 80; 
+
+        if (ctaBlock && window.innerWidth >= 992) {
+            
+            function getCtaBlockWidth() {
+                return ctaBlock.parentElement.offsetWidth;
+            }
+
+            ctaBlock.style.width = getCtaBlockWidth() + 'px';
+            
+            window.addEventListener('resize', () => {
+                if (ctaBlock.classList.contains('is-sticky')) {
+                    ctaBlock.style.width = getCtaBlockWidth() + 'px';
+                }
+            });
+
+            window.addEventListener('scroll', () => {
+                const initialOffset = ctaBlock.parentElement.offsetTop; 
+                const footerOffset = footer.offsetTop;
+                const blockHeight = ctaBlock.offsetHeight;
+
+                if (window.scrollY > initialOffset - navbarHeight) {
+                    ctaBlock.classList.add('is-sticky');
+                    ctaBlock.style.width = getCtaBlockWidth() + 'px'; 
+                    
+                    if (window.scrollY + navbarHeight + blockHeight > footerOffset) {
+                        const bottomPosition = footerOffset - (window.scrollY + blockHeight + navbarHeight);
+                        ctaBlock.style.transform = `translateY(${bottomPosition}px)`;
+                    } else {
+                        ctaBlock.style.transform = 'translateY(0)';
+                    }
+                } else {
+                    ctaBlock.classList.remove('is-sticky');
+                    ctaBlock.style.transform = 'translateY(0)';
+                    ctaBlock.style.width = '100%'; 
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

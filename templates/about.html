@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+{% block title %}Sobre Nosotros - CarMatcher{% endblock %}
+
+{% block content %}
+
+<div class="container container-xl py-5" style="padding-top: 100px !important;">
+
+    <div class="text-center mb-5 pt-5 fade-in-on-load">
+        <h1 class="fw-bold mb-3 detail-car-title">Nuestra Visión: Redefinir la Búsqueda</h1>
+        <p class="text-muted fs-5">
+            Impulsamos el mercado automovilístico hacia una experiencia más fluida, transparente y centrada en tus necesidades.
+        </p>
+    </div>
+
+    <div class="row align-items-center mb-5 py-5 fade-in-on-load" style="animation-delay: 0.2s;">
+        <div class="col-lg-6 mb-4">
+            <h2 class="fw-bold mb-3 text-accent-red">¿Quiénes Somos? El Origen</h2>
+            <p class="text-dark fs-5">
+                CarMatcher nació de una simple frustración: la complejidad y falta de claridad al buscar un coche online. Vimos una oportunidad de ir más allá del simple listado de anuncios.
+            </p>
+            <p class="text-dark fs-5">
+                Desde nuestros inicios, nuestro enfoque ha sido fusionar la <strong>selección de lujo</strong> con una <strong>navegación intuitiva</strong>. No solo listamos vehículos; curamos la experiencia completa, asegurando que cada usuario se sienta respaldado y seguro en su camino hacia la compra perfecta.
+            </p>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-light-red mt-3">Habla con nuestro equipo</a>
+        </div>
+
+        <div class="col-lg-6 text-center">
+            <div class="car-gallery-box">
+                <img src="{{ url_for('static', filename='img/vision.jpg') }}"
+                    class="img-fluid rounded car-main-image"
+                    alt="Visión CarMatcher">
+            </div>
+        </div>
+    </div>
+    
+    <div class="divider"></div>
+
+
+    <div class="row align-items-center mt-5 py-5 fade-in-on-load" style="animation-delay: 0.4s;">
+
+        <div class="col-lg-6 text-center order-lg-2 mb-4">
+            <div class="car-gallery-box">
+                <img src="{{ url_for('static', filename='img/trust.jpg') }}"
+                    class="img-fluid rounded car-main-image"
+                    alt="Compromiso al Cliente">
+            </div>
+        </div>
+
+        <div class="col-lg-6 order-lg-1">
+            <h2 class="fw-bold mb-3 text-accent-red">El Valor de la Confianza</h2>
+            <p class="text-dark fs-5">
+                Nuestro compromiso va más allá de la tecnología. Creemos en la transparencia total, la honestidad en cada listado y un soporte al cliente excepcional.
+            </p>
+            <p class="text-dark fs-5">
+                Trabajamos continuamente para asegurar la integridad de nuestra plataforma, ofreciendo un entorno donde compradores y vendedores pueden interactuar con la certeza de que están operando con los más altos estándares de calidad y ética del mercado.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="py-5 my-4 bg-accent-light-2 rounded-4 p-5 fade-in-on-load" style="animation-delay: 0.6s;">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold detail-car-title">Nuestros Pilares Fundamentales</h2>
+            <p class="text-muted fs-5">Los principios que guían cada decisión en CarMatcher.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <i class="fas fa-gem feature-icon mb-3"></i>
+                    <h4 class="fw-bold mb-3 text-accent">Selección Exclusiva</h4>
+                    <p class="text-dark">
+                        Priorizamos la calidad sobre la cantidad. Nuestra plataforma se centra en vehículos que cumplen con rigurosos criterios de valor y procedencia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <i class="fas fa-layer-group feature-icon mb-3"></i>
+                    <h4 class="fw-bold mb-3 text-accent">Experiencia Fluida</h4>
+                    <p class="text-dark">
+                        Diseñamos cada interacción para ser simple, rápida e intuitiva, eliminando barreras y haciéndote sentir al mando de tu búsqueda.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <i class="fas fa-handshake feature-icon mb-3"></i>
+                    <h4 class="fw-bold mb-3 text-accent">Transparencia y Confianza</h4>
+                    <p class="text-dark">
+                        Promovemos la comunicación abierta y proporcionamos toda la información necesaria para que tomes una decisión informada sin dudas ni sorpresas.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row align-items-center mt-5 py-5 fade-in-on-load" style="animation-delay: 0.8s;">
+
+        <div class="col-lg-6 text-center order-lg-2 mb-4">
+            <div class="car-gallery-box">
+                <img src="{{ url_for('static', filename='img/engine.jpg') }}"
+                    class="img-fluid rounded car-main-image"
+                    alt="Arquitectura de la Plataforma">
+            </div>
+        </div>
+
+        <div class="col-lg-6 order-lg-1">
+            <h2 class="fw-bold mb-3 text-accent-red">Propulsado por un Motor Avanzado</h2>
+            <p class="text-dark fs-5">
+                Aunque nuestra interfaz es sencilla, está respaldada por una arquitectura de plataforma robusta y potente. Este motor de última generación procesa miles de datos en tiempo real para brindarte resultados instantáneos y la información más precisa.
+            </p>
+            <p class="text-dark fs-5">
+                Esta combinación de <strong>diseño minimalista</strong> y <strong>rendimiento superior</strong> es lo que nos permite cumplir nuestra promesa: una búsqueda rápida, fiable y de vanguardia.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

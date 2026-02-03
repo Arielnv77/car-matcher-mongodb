@@ -1,0 +1,380 @@
+{% extends "layout.html" %}
+{% block title %}Búsqueda Exclusiva - CarMatcher{% endblock %}
+
+{% block content %}
+    
+    <section class="search-section-standalone py-5" style="padding-top: 8rem !important;">
+        <div class="container container-xl">
+            <h2 class="search-title text-center text-white mb-5">Configura tu Búsqueda Avanzada</h2>
+
+            <div class="search-card">
+                <form id="advancedSearchForm" method="GET" action="{{ url_for('search') }}">
+                    <div class="row g-4">
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-tag-fill me-1"></i> Tipo de venta</label>
+                            <select class="form-select" name="tipo_venta">
+                                <option value="">Todos</option>
+                                <option value="OCASIÓN" {% if request.args.get('tipo_venta') == 'OCASIÓN' %}selected{% endif %}>Ocasión</option>
+                                <option value="NUEVO" {% if request.args.get('tipo_venta') == 'NUEVO' %}selected{% endif %}>Nuevo</option>
+                                <option value="KM0" {% if request.args.get('tipo_venta') == 'KM0' %}selected{% endif %}>KM 0</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-car-front-fill me-1"></i> Marca</label>
+                            <select class="form-select" id="manufacturerSelect" name="manufacturer">
+                                <option value="">Todas</option>
+                                {% for brand in manufacturers %}
+                                  <option value="{{ brand }}" {% if request.args.get('manufacturer') == brand %}selected{% endif %}>{{ brand }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-gear-fill me-1"></i> Modelo</label>
+                            <select class="form-select" id="modelSelect" name="model" disabled>
+                                <option value="">Selecciona marca primero</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-geo-alt-fill me-1"></i> Provincia</label>
+                            <select class="form-select" name="provincia">
+                                <option value="">Todas</option>
+                                {% for prov in provincias %}
+                                  <option value="{{ prov }}" {% if request.args.get('provincia') == prov %}selected{% endif %}>{{ prov }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-4">
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-currency-euro me-1"></i> Precio máx (€)</label>
+                            <input type="number" class="form-control" name="price_max" value="{{ request.args.get('price_max') }}">
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-speedometer me-1"></i> Kilómetros máx</label>
+                            <select class="form-select" name="odometer_max" id="km_max">
+                                <option value="">Cualquier Kilometraje</option>
+                                {% for km in odometer_options %}
+                                    <option value="{{ km }}" 
+                                            {% if request.args.get('odometer_max')|int == km %}selected{% endif %}>
+                                        {% if loop.last %}
+                                            +{{ "{:,.0f}".format(km)|replace(',', '.') }} km
+                                        {% else %}
+                                            {{ "{:,.0f}".format(km)|replace(',', '.') }} km
+                                        {% endif %}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-calendar-check me-1"></i> Año mínimo</label>
+                            <input type="number" class="form-control" name="year_min" value="{{ request.args.get('year_min') }}">
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-fuel-pump-fill me-1"></i> Combustible</label>
+                            <select class="form-select" name="fuel">
+                                <option value="">Todos</option>
+                                <option value="gas" {% if request.args.get('fuel') == 'gas' %}selected{% endif %}>Gasolina</option>
+                                <option value="diesel" {% if request.args.get('fuel') == 'diesel' %}selected{% endif %}>Diésel</option>
+                                <option value="electric" {% if request.args.get('fuel') == 'electric' %}selected{% endif %}>Eléctrico</option>
+                                <option value="hybrid" {% if request.args.get('fuel') == 'hybrid' %}selected{% endif %}>Híbrido</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-4">
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-tools me-1"></i> Transmisión</label>
+                            <select class="form-select" name="transmission">
+                                <option value="">Todas</option>
+                                <option value="automatic" {% if request.args.get('transmission') == 'automatic' %}selected{% endif %}>Automático</option>
+                                <option value="manual" {% if request.args.get('transmission') == 'manual' %}selected{% endif %}>Manual</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 search-filter-item">
+                            <label class="form-label fw-semibold"><i class="bi bi-truck-flatbed me-1"></i> Tipo</label>
+                            <select class="form-select" name="type">
+                                <option value="">Todos</option>
+                                <option value="sedan" {% if request.args.get('type') == 'sedan' %}selected{% endif %}>Sedán</option>
+                                <option value="suv" {% if request.args.get('type') == 'suv' %}selected{% endif %}>SUV</option>
+                                <option value="truck" {% if request.args.get('type') == 'truck' %}selected{% endif %}>Camioneta</option>
+                                <option value="coupe" {% if request.args.get('type') == 'coupe' %}selected{% endif %}>Coupé</option>
+                                <option value="convertible" {% if request.args.get('type') == 'convertible' %}selected{% endif %}>Convertible</option>
+                                <option value="hatchback" {% if request.args.get('type') == 'hatchback' %}selected{% endif %}>Hatchback</option>
+                                <option value="van" {% if request.args.get('type') == 'van' %}selected{% endif %}>Van</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold search-button">
+                                <i class="bi bi-search me-2"></i> Encuentra tu Coche ({{ results|length or 0 }} resultados)
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <div id="modelLoadingIndicator" class="text-center mt-3" style="display:none;">
+                    <small class="text-muted"><i class="bi bi-arrow-clockwise spin-icon me-1"></i> Cargando modelos...</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if show_results %}
+    <section class="results-section py-5">
+        <div class="container container-xl">
+            
+            {% if results %}
+
+            <div class="results-header">
+                <h2 class="results-count">
+                    <span class="text-danger">{{ results|length }}</span> vehículos encontrados
+                </h2>
+                
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="text-dark fw-bold me-2 align-self-center">Ordenar por:</span>
+                    <div class="btn-group shadow-sm" role="group">
+                        <button type="button" class="btn btn-outline-dark btn-sm active" onclick="sortResults('price-asc', this)">
+                            <i class="bi bi-sort-numeric-down me-1"></i> Precio Asc.
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="sortResults('price-desc', this)">
+                            <i class="bi bi-sort-numeric-up-alt me-1"></i> Precio Desc.
+                        </button>
+                        <button type="button" class="btn btn-outline-dark btn-sm" onclick="sortResults('year', this)">
+                            <i class="bi bi-calendar-fill me-1"></i> Más recientes
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            {% if search_stats %}
+            <div class="row g-3 mb-5 text-center stats-row">
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card p-3 shadow-sm bg-white rounded-3 border">
+                        <p class="mb-0 text-muted small fw-bold">Precio Promedio</p>
+                        <h4 class="fw-bold text-dark mt-1">
+                            €{{ "{:,.0f}".format(search_stats.avg_price | float) | replace(",", ".") }}
+                        </h4>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card p-3 shadow-sm bg-white rounded-3 border">
+                        <p class="mb-0 text-muted small fw-bold">Año Promedio</p>
+                        <h4 class="fw-bold text-dark mt-1">
+                            {{ search_stats.avg_year }}
+                        </h4>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card p-3 shadow-sm bg-white rounded-3 border">
+                        <p class="mb-0 text-muted small fw-bold">Precio Mínimo</p>
+                        <h4 class="fw-bold text-success mt-1">
+                            €{{ "{:,.0f}".format(search_stats.min_price | float) | replace(",", ".") }}
+                        </h4>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-6">
+                    <div class="stat-card p-3 shadow-sm bg-white rounded-3 border">
+                        <p class="mb-0 text-muted small fw-bold">Precio Máximo</p>
+                        <h4 class="fw-bold text-danger mt-1">
+                            €{{ "{:,.0f}".format(search_stats.max_price | float) | replace(",", ".") }}
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="row g-4" id="resultsContainer">
+                {% for car in results %}
+                <div class="col-12 col-sm-6 col-lg-4"
+                     data-price="{{ car.price }}"
+                     data-year="{{ car.year }}"> 
+                    
+                    <a href="{{ url_for('car_details', car_id=car._id|string) }}" class="text-decoration-none">
+                        <div class="car-card h-100">
+                            
+                            <div class="car-image-wrapper">
+                                <img src="{{ car.image_url if car.image_url else url_for('static', filename='img/placeholder.png') }}"
+                                     onerror="this.src='{{ url_for('static', filename='img/placeholder.png') }}';"
+                                     alt="{{ car.manufacturer }} {{ car.model }}"
+                                     class="car-image">
+                                <span class="car-badge-overlay">{{ car.tipo_venta or 'OCASIÓN' }}</span>
+                            </div>
+
+                            <div class="p-4 d-flex flex-column h-100">
+                                <h5 class="fw-bold mb-1 text-dark">{{ car.manufacturer }} {{ car.model }}</h5>
+                                <p class="text-muted small mb-3">
+                                    <i class="bi bi-geo-alt-fill me-1"></i> {{ car.provincia or 'España' }}
+                                </p>
+
+                                <div class="specs-grid">
+                                    <div class="spec-item">
+                                        <i class="bi bi-calendar spec-icon"></i>
+                                        <div>
+                                            <div class="spec-label">Año</div>
+                                            <div class="spec-value">{{ car.year }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="spec-item">
+                                        <i class="bi bi-speedometer2 spec-icon"></i>
+                                        <div>
+                                            <div class="spec-label">KM</div>
+                                            <div class="spec-value">{{ "{:,.0f}".format(car.odometer).replace(",", ".") }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="spec-item">
+                                        <i class="bi bi-fuel-pump spec-icon"></i>
+                                        <div>
+                                            <div class="spec-label">Comb.</div>
+                                            <div class="spec-value">{{ car.fuel | capitalize }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h4 class="h3 fw-bolder text-danger mt-3 mb-4">
+                                    €{{ "{:,.0f}".format(car.price | float) | replace(",", ".") }}
+                                </h4>
+
+                                <div class="card-actions">
+                                    <span class="btn-view">Ver Detalles</span>
+                                    <button class="btn-icon" title="Añadir a Favoritos" onclick="event.preventDefault(); alert('Funcionalidad de favoritos pendiente');">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+            <div class="text-center py-5 no-results-box">
+                <i class="bi bi-x-octagon-fill text-danger" style="font-size: 3rem;"></i>
+                <h3 class="mt-3 text-dark">No se encontraron vehículos</h3>
+                <p class="text-muted">Ajusta los filtros o intenta con una búsqueda más amplia.</p>
+                <a href="{{ url_for('search') }}" class="btn btn-primary fw-bold">Reiniciar Búsqueda</a>
+            </div>
+            {% endif %}
+            
+        </div>
+    </section>
+    {% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // ✅ 1. Lógica para cargar modelos dinámicamente vía AJAX/Fetch
+    document.addEventListener('DOMContentLoaded', function() {
+        const manufacturerSelect = document.getElementById('manufacturerSelect');
+        const modelSelect = document.getElementById('modelSelect');
+        const loadingIndicator = document.getElementById('modelLoadingIndicator');
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentModel = urlParams.get('model');
+        const currentManufacturer = urlParams.get('manufacturer');
+        
+        // Si hay una marca seleccionada al cargar la página, cargamos sus modelos
+        if (currentManufacturer) {
+            loadModels(currentManufacturer, currentModel);
+        }
+
+        // Escucha el cambio de la marca
+        manufacturerSelect.addEventListener('change', function() {
+            const brand = this.value;
+            loadModels(brand);
+        });
+        
+        // Función para cargar los modelos
+        function loadModels(brand, selectedModel = null) {
+            modelSelect.innerHTML = '<option value="">Cargando...</option>'; 
+            modelSelect.disabled = true;
+            loadingIndicator.style.display = 'block';
+
+            if (!brand) {
+                modelSelect.innerHTML = '<option value="">Selecciona marca primero</option>';
+                modelSelect.disabled = true;
+                loadingIndicator.style.display = 'none';
+                return;
+            }
+
+            fetch("{{ url_for('get_models') }}?manufacturer=" + brand)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Server responded with status: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    modelSelect.innerHTML = '<option value="">Todos los modelos</option>';
+                    if (data.models && data.models.length > 0) {
+                        data.models.forEach(model => {
+                            const option = document.createElement('option');
+                            option.value = model;
+                            option.textContent = model;
+                            if (selectedModel === model) {
+                                option.selected = true;
+                            }
+                            modelSelect.appendChild(option);
+                        });
+                        modelSelect.disabled = false;
+                    } else {
+                        modelSelect.innerHTML = '<option value="">No hay modelos disponibles</option>';
+                        modelSelect.disabled = true;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar modelos:', error);
+                    modelSelect.innerHTML = '<option value="">Error de carga</option>';
+                    modelSelect.disabled = true;
+                })
+                .finally(() => {
+                    loadingIndicator.style.display = 'none';
+                });
+        }
+    });
+
+    // 2. Lógica para la Ordenación Dinámica
+    function sortResults(criteria, button) {
+        const container = document.getElementById('resultsContainer');
+        if (!container) return;
+
+        const results = Array.from(container.querySelectorAll('.col-lg-4'));
+
+        results.sort((a, b) => {
+            const priceA = parseInt(a.getAttribute('data-price'));
+            const priceB = parseInt(b.getAttribute('data-price'));
+            const yearA = parseInt(a.getAttribute('data-year'));
+            const yearB = parseInt(b.getAttribute('data-year'));
+
+            if (criteria === 'price-asc') {
+                return priceA - priceB;
+            } else if (criteria === 'price-desc') {
+                return priceB - priceA;
+            } else if (criteria === 'year') {
+                return yearB - yearA;
+            }
+            return 0;
+        });
+
+        results.forEach(item => container.appendChild(item));
+
+        document.querySelectorAll('.btn-group .btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+    }
+</script>
+{% endblock %}

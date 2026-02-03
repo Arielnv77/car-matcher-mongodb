@@ -1,0 +1,195 @@
+{% extends "layout.html" %}
+{% block title %}Vender Coche - CarMatcher{% endblock %}
+
+{% block content %}
+<div class="container container-xl py-5" style="padding-top: 100px !important;">
+
+    <div class="text-center mb-5 fade-in-on-load">
+        <h1 class="fw-bold mb-2 detail-car-title">¡Publica tu Vehículo!</h1>
+        <p class="text-muted fs-5">Rellena los detalles para conectar tu coche con miles de compradores.</p>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+            <div class="bg-accent-light-2 p-4 p-md-5 rounded-4 shadow fade-in-on-load" style="animation-delay: 0.2s;">
+                
+                <form method="POST" class="row g-4" enctype="multipart/form-data">
+                    
+                    <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold">Fabricante</label>
+                        <select class="form-select form-control-dark" id="manufacturerSelect" name="manufacturer" required>
+                            <option value="">Selecciona Fabricante</option>
+                            {% for brand in manufacturers %}
+                            <option value="{{ brand }}">{{ brand }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold">Modelo</label>
+                        <select class="form-select form-control-dark" id="modelSelect" name="model" disabled required>
+                            <option value="">Selecciona marca primero</option>
+                        </select>
+                        <div id="modelLoadingIndicator" class="text-center mt-1" style="display:none;">
+                            <small class="text-muted"><i class="fas fa-spinner spin-icon me-1"></i> Cargando modelos...</small>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Precio (€)</label>
+                        <input type="number" name="price" class="form-control form-control-dark" placeholder="Ej: 15000" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Año</label>
+                        <input type="number" name="year" class="form-control form-control-dark" placeholder="Ej: 2018" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Kilometraje (km)</label>
+                        <input type="number" name="odometer" class="form-control form-control-dark" placeholder="Ej: 80000" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Combustible</label>
+                        <select name="fuel" class="form-select form-control-dark">
+                            <option value="gas">Gasolina</option>
+                            <option value="diesel">Diésel</option>
+                            <option value="electric">Eléctrico</option>
+                            <option value="hybrid">Híbrido</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Transmisión</label>
+                        <select name="transmission" class="form-select form-control-dark">
+                            <option value="automatic">Automático</option>
+                            <option value="manual">Manual</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label text-dark fw-bold">Carrocería</label>
+                        <select name="type" class="form-select form-control-dark">
+                            <option value="sedan">Sedán</option>
+                            <option value="suv">SUV</option>
+                            <option value="truck">Camioneta (Truck)</option>
+                            <option value="coupe">Coupé</option>
+                            <option value="convertible">Convertible</option>
+                            <option value="hatchback">Hatchback</option>
+                            <option value="van">Van/Monovolumen</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold">Provincia / Ubicación</label>
+                        <input type="text" name="provincia" class="form-control form-control-dark" placeholder="Ej: Madrid, Barcelona" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-dark fw-bold">Estado del Vehículo</label>
+                        <select name="tipo_venta" class="form-select form-control-dark">
+                            <option value="OCASIÓN">Ocasión (Usado)</option>
+                            <option value="NUEVO">Nuevo</option>
+                            <option value="KM0">KM 0</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-12 mt-4">
+                        <label for="carDescription" class="form-label text-dark fw-bold">Descripción Detallada del Coche</label>
+                        <textarea class="form-control form-control-dark" 
+                                  id="carDescription" 
+                                  name="description" 
+                                  rows="4" 
+                                  placeholder="Detalla equipamiento extra, mantenimiento, estado de ruedas y cualquier información importante para el comprador."></textarea>
+                        <small class="text-muted">Máximo 500 caracteres.</small>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <label class="form-label text-dark fw-bold">Subir Foto Principal (JPG, PNG)</label>
+                        <input type="file" name="image_file" class="form-control form-control-dark-file" accept="image/png, image/jpeg">
+                        <small class="text-muted">Asegúrate de que la imagen sea clara y de buena calidad.</small>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button class="btn btn-accent btn-lg w-100 fw-bold">PUBLICAR COCHE EN CARMATCHER</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const manufacturerSelect = document.getElementById('manufacturerSelect');
+        const modelSelect = document.getElementById('modelSelect');
+        const loadingIndicator = document.getElementById('modelLoadingIndicator');
+
+        // Función que añade la animación 'is-invalid' si el campo es requerido y está vacío al intentar enviar
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(event) {
+            form.querySelectorAll('[required]').forEach(input => {
+                if (!input.value) {
+                    input.classList.add('is-invalid');
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+        });
+
+
+        manufacturerSelect.addEventListener('change', function() {
+            const brand = this.value;
+            loadModels(brand);
+        });
+        
+        function loadModels(brand) {
+            modelSelect.innerHTML = '<option value="">Cargando...</option>'; 
+            modelSelect.disabled = true;
+            loadingIndicator.style.display = 'block';
+
+            if (!brand) {
+                modelSelect.innerHTML = '<option value="">Selecciona marca primero</option>';
+                modelSelect.disabled = true;
+                loadingIndicator.style.display = 'none';
+                return;
+            }
+
+            // Llamada a la API que ya tienes definida en app.py: /get_models
+            fetch("{{ url_for('get_models') }}?manufacturer=" + brand)
+                .then(response => {
+                    if (!response.ok) {
+                        // Mejor manejo del error en el frontend
+                        throw new Error('No se pudo contactar con el servidor de modelos.');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    modelSelect.innerHTML = '<option value="">Selecciona Modelo</option>';
+                    if (data.models && data.models.length > 0) {
+                        data.models.forEach(model => {
+                            const option = document.createElement('option');
+                            option.value = model;
+                            option.textContent = model;
+                            modelSelect.appendChild(option);
+                        });
+                        modelSelect.disabled = false;
+                    } else {
+                        modelSelect.innerHTML = '<option value="">No hay modelos disponibles para esta marca</option>';
+                        modelSelect.disabled = true;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al cargar modelos:', error);
+                    modelSelect.innerHTML = '<option value="">Error de carga. Intenta de nuevo.</option>';
+                    modelSelect.disabled = true;
+                })
+                .finally(() => {
+                    loadingIndicator.style.display = 'none';
+                });
+        }
+    });
+</script>
+
+{% endblock %}

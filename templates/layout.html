@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} | CarMatcher</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body class="{{ body_class | default('') }}">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container container-xl">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                <span class="text-accent-red">Car</span>Matcher
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if active == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Inicio</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if active == 'search' %}active{% endif %}" href="{{ url_for('search') }}">Buscar Coches</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {% if active == 'about' %}active{% endif %}" href="{{ url_for('about') }}">Sobre Nosotros</a>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if active == 'contact' %}active{% endif %}" href="{{ url_for('contact') }}">Contacto</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-danger fw-bold" href="{{ url_for('add_car_page') }}">
+                            <i class="fas fa-plus me-1"></i> Vender Coche
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark-1 text-light pt-5 pb-3 mt-5">
+        <div class="container container-xl">
+            <div class="row">
+                
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3"><span class="text-accent-red">Car</span>Matcher</h5>
+                    <p class="small text-muted">La plataforma premium para comprar y vender vehículos de alta gama de forma segura y transparente.</p>
+                    <div class="d-flex gap-3 fs-5">
+                        <a href="#" class="text-accent-red"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-accent-red"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-accent-red"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h5 class="fw-bold mb-3">Mapa del Sitio</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="{{ url_for('home') }}" class="text-muted text-decoration-none">Inicio</a></li>
+                        <li><a href="{{ url_for('search') }}" class="text-muted text-decoration-none">Buscar</a></li>
+                        <li><a href="{{ url_for('add_car_page') }}" class="text-muted text-decoration-none">Vender</a></li>
+                        <li><a href="{{ url_for('about') }}" class="text-muted text-decoration-none">Sobre Nosotros</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="text-muted text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-5 mb-4">
+                    <h5 class="fw-bold mb-3">Legal y Soporte</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-muted text-decoration-none">Términos y Condiciones</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Política de Privacidad</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Preguntas Frecuentes (FAQ)</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Centro de Ayuda</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <hr class="text-muted">
+
+            <div class="text-center pt-2">
+                <p class="small text-muted mb-0">&copy; {{ now().year }} CarMatcher. Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHzI" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activa la animación en todos los elementos que tienen la clase 'fade-in-on-load'
+            document.querySelectorAll('.fade-in-on-load').forEach(el => {
+                el.classList.add('is-visible');
+            });
+            
+            // Si la clase body_class es 'page-texture-bg', la hace visible para el efecto de transición suave.
+            document.body.classList.add('body-loaded');
+        });
+    </script>
+    
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>
